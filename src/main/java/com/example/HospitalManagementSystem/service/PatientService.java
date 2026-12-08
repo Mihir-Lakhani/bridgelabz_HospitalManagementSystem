@@ -1,3 +1,7 @@
+/*
+ * Handles creating, finding, changing, and deleting patients.
+ */
+
 package com.example.HospitalManagementSystem.service;
 
 import com.example.HospitalManagementSystem.dto.PatientRequestDto;
@@ -26,18 +30,21 @@ public class PatientService {
         this.responseMapper = responseMapper;
     }
 
+    // Save a new patient as an active record.
     public PatientResponseDto createPatient(PatientRequestDto request){
         Patient patient = requestMapper.mapToPatient(request);
         patient.setIsDeleted(false);
         return responseMapper.mapToResponseDto(patientRepository.save(patient));
     }
 
+    // Return an active patient with this ID.
     public PatientResponseDto getPatient(Long id){
         Patient patient = patientRepository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RecordNotFoundException("Patient not found"));
         return responseMapper.mapToResponseDto(patient);
     }
 
+    // Return the patients that have not been deleted.
     public List<PatientResponseDto> getAllPatient(){
         List<Patient> patients = patientRepository.findByIsDeletedFalse();
         if (patients.isEmpty()) throw new RecordNotFoundException("Patients not found");
@@ -45,6 +52,7 @@ public class PatientService {
         return patients.stream().map(responseMapper::mapToResponseDto).toList();
     }
 
+    // Copy new details into the existing patient record.
     public PatientResponseDto updatePatient(Long id, PatientRequestDto request){
         Patient patient = patientRepository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RecordNotFoundException("Patient does not exist. Please create a new record"));
@@ -53,6 +61,7 @@ public class PatientService {
         return responseMapper.mapToResponseDto(patientRepository.save(patient));
     }
 
+    // Mark this patient as deleted but keep the row.
     public Boolean softDeletePatient(Long id){
 
         Patient patient = patientRepository.findByIdAndIsDeletedFalse(id)
@@ -63,6 +72,7 @@ public class PatientService {
         return true;
     }
 
+    // Remove this patient row from the database.
     public Boolean hardDeletePatient(Long id){
 
         Patient patient = patientRepository.findByIdAndIsDeletedFalse(id)

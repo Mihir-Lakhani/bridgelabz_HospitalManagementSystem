@@ -1,3 +1,7 @@
+/*
+ * Looks up and saves user accounts with JPA.
+ */
+
 package com.example.HospitalManagementSystem.repository;
 
 import com.example.HospitalManagementSystem.entity.User;
@@ -9,8 +13,10 @@ import java.util.*;
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
+    // Look up the account by username.
     public Optional<User> findByUsername(String username);
 
+    // Look up the account by email.
     public Optional<User> findByEmail(String username);
 
 

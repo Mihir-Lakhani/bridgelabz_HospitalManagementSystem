@@ -1,3 +1,7 @@
+/*
+ * Receives HTTP requests for patient records.
+ */
+
 package com.example.HospitalManagementSystem.controller;
 
 import com.example.HospitalManagementSystem.dto.PatientRequestDto;
@@ -21,6 +25,7 @@ public class PatientController {
     }
 
     @PostMapping
+    // Save a new patient as an active record.
     public ResponseEntity<PatientResponseDto> createPatient(@Valid @RequestBody PatientRequestDto request){
         PatientResponseDto createdPatient = patientService.createPatient(request);
 
@@ -30,6 +35,7 @@ public class PatientController {
     }
 
     @GetMapping(params = "id")
+    // Return an active patient with this ID.
     public ResponseEntity<PatientResponseDto> getPatient(@RequestParam Long id){
         PatientResponseDto patientFound = patientService.getPatient(id);
 
@@ -39,6 +45,7 @@ public class PatientController {
     }
 
     @GetMapping(params = "!id")
+    // Return the patients that have not been deleted.
     public ResponseEntity<List<PatientResponseDto>> getAllPatient(){
         List<PatientResponseDto> patients = patientService.getAllPatient();
 
@@ -48,6 +55,7 @@ public class PatientController {
     }
 
     @PutMapping("/{id}")
+    // Copy new details into the existing patient record.
     public ResponseEntity<PatientResponseDto> updatePatient(
             @PathVariable Long id,
             @Valid @RequestBody PatientRequestDto request){
@@ -59,6 +67,7 @@ public class PatientController {
     }
 
     @DeleteMapping(params = "id")
+    // Mark this patient as deleted but keep the row.
     public ResponseEntity<String> softDeletePatient(@RequestParam Long id){
 
         patientService.softDeletePatient(id);
@@ -70,6 +79,7 @@ public class PatientController {
     }
 
     @DeleteMapping(params = "id", value = "/harddelete")
+    // Remove this patient row from the database.
     public ResponseEntity<String> hardDeletePatient(@RequestParam Long id){
 
         patientService.hardDeletePatient(id);

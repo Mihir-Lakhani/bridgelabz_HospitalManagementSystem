@@ -1,3 +1,7 @@
+/*
+ * Holds the patient details returned by the API.
+ */
+
 package com.example.HospitalManagementSystem.dto;
 
 import com.example.HospitalManagementSystem.enums.Gender;
@@ -11,6 +15,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// Holds the patient details returned by the API.
 public class PatientResponseDto {
 
     private Long id;

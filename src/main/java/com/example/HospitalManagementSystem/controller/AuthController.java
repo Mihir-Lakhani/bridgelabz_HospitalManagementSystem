@@ -1,3 +1,7 @@
+/*
+ * Receives user registration requests.
+ */
+
 package com.example.HospitalManagementSystem.controller;
 
 import com.example.HospitalManagementSystem.dto.UserRegistrationRequestDto;
@@ -25,6 +29,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    // Pass the registration details to the service.
     public ResponseEntity<UserRegistrationResponseDto> registerUser(
             @Valid @RequestBody UserRegistrationRequestDto userRegistrationRequest){
 

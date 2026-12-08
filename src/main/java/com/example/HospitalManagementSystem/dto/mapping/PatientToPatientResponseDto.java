@@ -1,3 +1,7 @@
+/*
+ * Copies patient fields into a response object.
+ */
+
 package com.example.HospitalManagementSystem.dto.mapping;
 
 import com.example.HospitalManagementSystem.dto.PatientResponseDto;
@@ -7,6 +11,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class PatientToPatientResponseDto {
 
+    // Return only the fields sent to the client.
     public PatientResponseDto mapToResponseDto(Patient patient) {
         PatientResponseDto response = new PatientResponseDto();
         response.setId(patient.getId());

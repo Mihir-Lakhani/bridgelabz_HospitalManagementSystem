@@ -1,3 +1,7 @@
+/*
+ * Looks up the roles stored in the database.
+ */
+
 package com.example.HospitalManagementSystem.repository;
 
 import com.example.HospitalManagementSystem.entity.Role;
@@ -10,6 +14,7 @@ import java.util.*;
 @Repository
 public interface RoleRepository extends JpaRepository<Role, Long> {
 
+        // Look up a role by its name.
         public Optional<Role> findByName(RoleType name);
 
 }

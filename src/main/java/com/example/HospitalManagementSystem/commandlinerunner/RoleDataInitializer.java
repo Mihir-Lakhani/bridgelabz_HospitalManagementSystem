@@ -1,3 +1,7 @@
+/*
+ * Adds the starting user roles to the database.
+ */
+
 package com.example.HospitalManagementSystem.commandlinerunner;
 
 import com.example.HospitalManagementSystem.entity.Role;
@@ -18,6 +22,7 @@ public class RoleDataInitializer implements CommandLineRunner {
     }
 
     @Override
+    // Add the default roles if they are not already saved.
     public void run(String... args){
         for (RoleType roleType : RoleType.values()){
             roleRepository.findByName(roleType)

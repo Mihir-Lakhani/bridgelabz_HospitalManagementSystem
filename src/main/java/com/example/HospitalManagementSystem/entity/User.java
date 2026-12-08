@@ -1,3 +1,7 @@
+/*
+ * Stores a user's account and roles.
+ */
+
 package com.example.HospitalManagementSystem.entity;
 
 import jakarta.persistence.*;

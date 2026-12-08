@@ -1,3 +1,7 @@
+/*
+ * Holds the patient details sent in a request.
+ */
+
 package com.example.HospitalManagementSystem.dto;
 
 import com.example.HospitalManagementSystem.enums.Gender;
@@ -10,6 +14,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+// Holds the patient details sent in a request.
 public class PatientRequestDto {
 
     @NotBlank

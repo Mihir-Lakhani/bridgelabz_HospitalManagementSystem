@@ -1,3 +1,7 @@
+/*
+ * Turns application errors into HTTP responses.
+ */
+
 package com.example.HospitalManagementSystem.exception;
 
 import org.springframework.dao.DataIntegrityViolationException;
@@ -16,6 +20,7 @@ import java.util.Map;
 public class GlobalException {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
+    // Return a bad request when the JSON cannot be read.
     public ResponseEntity<String> handleHttpMessageNotReadableException(HttpMessageNotReadableException e){
 
         return ResponseEntity
@@ -24,6 +29,7 @@ public class GlobalException {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
+    // Return an error when a database rule is broken.
     public ResponseEntity<String> handleDataIntegrityViolationException(DataIntegrityViolationException e){
 
         return ResponseEntity
@@ -32,6 +38,7 @@ public class GlobalException {
     }
 
     @ExceptionHandler(RecordNotFoundException.class)
+    // Return a not found response for a missing record.
     public ResponseEntity<String> handleRecordNotFoundException(RecordNotFoundException e){
 
         return ResponseEntity
@@ -40,6 +47,7 @@ public class GlobalException {
     }
 
     @ExceptionHandler(UsernameAlreadyTakenException.class)
+    // Tell the client that this username is taken.
     public ResponseEntity<String> handleUsernameAlreadyTakenException(UsernameAlreadyTakenException e){
 
         return ResponseEntity
@@ -48,6 +56,7 @@ public class GlobalException {
     }
 
     @ExceptionHandler(IllegalStateException.class)
+    // Report a missing setup value to the client.
     public ResponseEntity<String> handleIllegalStateException(IllegalStateException e){
 
         return ResponseEntity
@@ -56,6 +65,7 @@ public class GlobalException {
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
+    // Return the validation errors from the request.
     public ResponseEntity<Map<String, String>> handleValidation(
             MethodArgumentNotValidException e) {
 
@@ -69,6 +79,7 @@ public class GlobalException {
     }
 
     @ExceptionHandler(UsernameNotFoundException.class)
+    // Return an error for a missing user account.
     public ResponseEntity<String> handleUsernameNotFoundException(UsernameNotFoundException e){
 
         return ResponseEntity

@@ -1,3 +1,7 @@
+/*
+ * Holds the details needed to register a user.
+ */
+
 package com.example.HospitalManagementSystem.dto;
 
 import jakarta.validation.constraints.Email;
@@ -15,6 +19,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// Holds the details needed to register a user.
 public class UserRegistrationRequestDto {
 
     @NotBlank

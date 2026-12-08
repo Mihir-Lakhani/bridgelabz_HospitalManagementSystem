@@ -1,3 +1,7 @@
+/*
+ * Sets the access rules for hospital API requests.
+ */
+
 package com.example.HospitalManagementSystem.config;
 
 import com.example.HospitalManagementSystem.service.CustomUserDetailsService;
@@ -17,12 +21,14 @@ import java.util.*;
 public class SecurityConfig {
 
     @Bean
+    // Use BCrypt when storing user passwords.
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
 
 
     @Bean
+    // Check login details against saved users.
     public DaoAuthenticationProvider daoAuthenticationProvider(
                     CustomUserDetailsService customUserDetailsService,
                     PasswordEncoder passwordEncoder){
@@ -37,6 +43,7 @@ public class SecurityConfig {
 
 
     @Bean
+    // Apply the access rules before requests reach controllers.
     public SecurityFilterChain securityFilterChain(
                         HttpSecurity http,
                         DaoAuthenticationProvider provider) throws Exception {
@@ -47,6 +54,7 @@ public class SecurityConfig {
 
                 .authorizeHttpRequests(auth -> auth
 
+                        // Anyone can register; patient access depends on the role.
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/user/register"

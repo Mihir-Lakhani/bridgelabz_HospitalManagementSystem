@@ -1,3 +1,7 @@
+/*
+ * Gives Spring Security the user's login details and roles.
+ */
+
 package com.example.HospitalManagementSystem.entity;
 
 import jakarta.persistence.Entity;
@@ -18,6 +22,7 @@ public class CustomUserDetails implements UserDetails {
     }
 
     @Override
+    // Turn the user's roles into Spring Security authorities.
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return user.getRoles().stream()
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName().name()))
@@ -25,11 +30,13 @@ public class CustomUserDetails implements UserDetails {
     }
 
     @Override
+    // Return the stored password hash.
     public @Nullable String getPassword() {
         return user.getPassword();
     }
 
     @Override
+    // Return the username used to sign in.
     public String getUsername() {
         return user.getUsername();
     }

@@ -1,3 +1,7 @@
+/*
+ * Copies safe account fields into a response object.
+ */
+
 package com.example.HospitalManagementSystem.dto.mapping;
 
 import com.example.HospitalManagementSystem.dto.UserRegistrationResponseDto;
@@ -10,6 +14,7 @@ import java.util.*;
 @Component
 public class UserToUserRegistrationResponseDto {
 
+    // Return only the fields sent to the client.
     public UserRegistrationResponseDto mapToResponseDto(User user) {
         UserRegistrationResponseDto response = new UserRegistrationResponseDto();
 

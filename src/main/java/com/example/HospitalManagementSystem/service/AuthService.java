@@ -1,3 +1,7 @@
+/*
+ * Registers users and saves their encoded passwords.
+ */
+
 package com.example.HospitalManagementSystem.service;
 
 import com.example.HospitalManagementSystem.dto.UserRegistrationRequestDto;
@@ -34,8 +38,10 @@ public class AuthService {
         this.roleRepository = roleRepository;
     }
 
+    // Check for duplicates, encode the password, and save the user.
     public UserRegistrationResponseDto register(UserRegistrationRequestDto userRegistrationRequest){
 
+        // Usernames and email addresses must each be unique.
         if (!userRepository.findByUsername(userRegistrationRequest.getUsername()).isEmpty()){
             throw new UsernameAlreadyTakenException("This user name already exists please LogIn or change Username");
         }
@@ -45,6 +51,7 @@ public class AuthService {
 
         String encodedPassword = passwordEncoder.encode(userRegistrationRequest.getPassword());
 
+        // The plain password is never saved in the user row.
         User userToBeSaved = requestMapper.mapToUser(userRegistrationRequest);
         userToBeSaved.setPassword(encodedPassword);
         userToBeSaved.getRoles().add(

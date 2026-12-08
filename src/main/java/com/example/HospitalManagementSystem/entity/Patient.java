@@ -1,3 +1,7 @@
+/*
+ * Stores patient details in the database.
+ */
+
 package com.example.HospitalManagementSystem.entity;
 
 import com.example.HospitalManagementSystem.enums.Gender;
@@ -17,6 +21,7 @@ import lombok.Setter;
 @AllArgsConstructor
 
 @Entity
+// Stores patient details in the database.
 public class Patient {
 
     @Id

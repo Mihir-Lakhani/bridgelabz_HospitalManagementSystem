@@ -1,3 +1,7 @@
+/*
+ * Checks user roles and registration behavior.
+ */
+
 package com.example.HospitalManagementSystem;
 
 import com.example.HospitalManagementSystem.dto.UserRegistrationRequestDto;
@@ -21,6 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+// Checks user roles and registration behavior.
 class UserRolesTest {
 
     @Test

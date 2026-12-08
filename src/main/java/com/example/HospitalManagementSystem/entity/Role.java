@@ -1,3 +1,7 @@
+/*
+ * Stores a role that can be assigned to a user.
+ */
+
 package com.example.HospitalManagementSystem.entity;
 
 import com.example.HospitalManagementSystem.enums.RoleType;
@@ -14,6 +18,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "roles")
+// Stores a role that can be assigned to a user.
 public class Role {
 
     @Id

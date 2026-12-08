@@ -1,3 +1,7 @@
+/*
+ * Holds the account details returned after registration.
+ */
+
 package com.example.HospitalManagementSystem.dto;
 
 import com.example.HospitalManagementSystem.entity.Role;
@@ -15,6 +19,7 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+// Holds the account details returned after registration.
 public class UserRegistrationResponseDto {
 
     private String username;

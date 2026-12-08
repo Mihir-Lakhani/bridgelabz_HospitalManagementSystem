@@ -1,3 +1,7 @@
+/*
+ * Loads a user for Spring Security.
+ */
+
 package com.example.HospitalManagementSystem.service;
 
 import com.example.HospitalManagementSystem.entity.CustomUserDetails;
@@ -20,6 +24,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
+    // Load the saved account used for authentication.
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
         User user = userRepository.findByUsername(username)
