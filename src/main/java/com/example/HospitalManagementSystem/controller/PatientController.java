@@ -44,6 +44,11 @@ public class PatientController {
                 .body(patientFound);
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<PatientResponseDto> getPatientByPath(@PathVariable Long id) {
+        return ResponseEntity.ok(patientService.getPatient(id));
+    }
+
     @GetMapping(params = "!id")
     // Return the patients that have not been deleted.
     public ResponseEntity<List<PatientResponseDto>> getAllPatient(){
@@ -76,6 +81,12 @@ public class PatientController {
                 .status(HttpStatus.OK)
                 .body("Patient " + id + " deleted successfully");
 
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletePatientByPath(@PathVariable Long id) {
+        patientService.softDeletePatient(id);
+        return ResponseEntity.ok("Patient " + id + " deleted successfully");
     }
 
     @DeleteMapping(params = "id", value = "/harddelete")

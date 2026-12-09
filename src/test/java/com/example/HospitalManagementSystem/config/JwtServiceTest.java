@@ -25,4 +25,12 @@ class JwtServiceTest {
         Thread.sleep(20);
         assertThrows(JwtException.class, () -> service.extractUsername(token));
     }
+
+    @Test
+    void changedTokenIsRejected() {
+        JwtService service = new JwtService(SECRET, 60000);
+        String token = service.generateToken("alice");
+        String changed = "x" + token.substring(1);
+        assertThrows(JwtException.class, () -> service.extractUsername(changed));
+    }
 }
