@@ -80,17 +80,17 @@ public class SecurityConfig {
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/patients/**"
-                        ).hasRole("ADMIN")
+                        ).hasAnyRole("USER", "ADMIN")
 
                         .requestMatchers(
                                 HttpMethod.PUT,
                                 "/api/patients/**"
-                        ).hasRole("ADMIN")
+                        ).hasAnyRole("USER", "ADMIN")
 
                         .requestMatchers(
                                 HttpMethod.DELETE,
                                 "/api/patients/**"
-                        ).hasRole("ADMIN")
+                        ).hasAnyRole("USER", "ADMIN")
 
                         .anyRequest().authenticated()
                 )

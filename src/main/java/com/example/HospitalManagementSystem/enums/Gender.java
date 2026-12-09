@@ -4,6 +4,8 @@
 
 package com.example.HospitalManagementSystem.enums;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+
 
 
 public enum Gender {
@@ -12,14 +14,16 @@ public enum Gender {
     FEMALE;
 
     // Find the matching value for the given text.
-    public Gender fromString(String gender){
+    @JsonCreator
+    public static Gender fromString(String gender){
+        if (gender == null) return null;
         for (Gender genderEnum : Gender.values()){
             if (gender.equalsIgnoreCase(genderEnum.name())){
                 return genderEnum;
             }
         }
 
-        return null;
+        throw new IllegalArgumentException("Gender must be MALE or FEMALE");
     }
 
 }

@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.*;
 
 @RestController
-@RequestMapping("api/user")
+@RequestMapping({"/api/user", "/api/auth"})
 public class AuthController {
 
     private AuthService authService;
