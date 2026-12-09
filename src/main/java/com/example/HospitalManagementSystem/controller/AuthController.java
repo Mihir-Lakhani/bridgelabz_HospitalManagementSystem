@@ -6,6 +6,8 @@ package com.example.HospitalManagementSystem.controller;
 
 import com.example.HospitalManagementSystem.dto.UserRegistrationRequestDto;
 import com.example.HospitalManagementSystem.dto.UserRegistrationResponseDto;
+import com.example.HospitalManagementSystem.dto.LoginRequestDto;
+import com.example.HospitalManagementSystem.dto.LoginResponseDto;
 import com.example.HospitalManagementSystem.service.AuthService;
 import jakarta.validation.Valid;
 import org.apache.catalina.connector.Response;
@@ -38,6 +40,11 @@ public class AuthController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(responseDto);
+    }
+
+    @PostMapping("/login")
+    public LoginResponseDto login(@Valid @RequestBody LoginRequestDto request) {
+        return authService.login(request);
     }
 
 }

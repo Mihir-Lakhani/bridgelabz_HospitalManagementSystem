@@ -69,7 +69,7 @@ class UserRolesTest {
         when(encoder.encode("a-long-test-password")).thenReturn("encoded-password");
         when(users.save(any(User.class))).thenAnswer(invocation -> invocation.getArgument(0));
         AuthService service = new AuthService(users, roles, encoder,
-                new UserRegistrationRequestDtoToUser(), new UserToUserRegistrationResponseDto());
+                new UserRegistrationRequestDtoToUser(), new UserToUserRegistrationResponseDto(), null, null);
         UserRegistrationRequestDto request = new UserRegistrationRequestDto();
         request.setUsername("alice");
         request.setEmail("alice@example.com");

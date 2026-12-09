@@ -10,6 +10,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +23,10 @@ import java.util.*;
 
 @Configuration
 public class SecurityConfig {
+    @Bean
+    public AuthenticationManager authenticationManager(DaoAuthenticationProvider provider) {
+        return new ProviderManager(provider);
+    }
 
     @Bean
     // Use BCrypt when storing user passwords.
@@ -46,9 +54,13 @@ public class SecurityConfig {
     // Apply the access rules before requests reach controllers.
     public SecurityFilterChain securityFilterChain(
                         HttpSecurity http,
-                        DaoAuthenticationProvider provider) throws Exception {
+                        DaoAuthenticationProvider provider,
+                        JwtAuthenticationFilter jwtFilter) throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(errors -> errors.authenticationEntryPoint(
+                        (request, response, error) -> response.sendError(401, "Authentication required")))
 
                 .authenticationProvider(provider)
 
@@ -57,7 +69,7 @@ public class SecurityConfig {
                         // Anyone can register; patient access depends on the role.
                         .requestMatchers(
                                 HttpMethod.POST,
-                                "/api/user/register"
+                                "/api/user/register", "/api/auth/register", "/api/user/login", "/api/auth/login"
                         ).permitAll()
 
                         .requestMatchers(
@@ -83,7 +95,7 @@ public class SecurityConfig {
                         .anyRequest().authenticated()
                 )
 
-                .httpBasic(Customizer.withDefaults())
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
 
                 .build();
     }
